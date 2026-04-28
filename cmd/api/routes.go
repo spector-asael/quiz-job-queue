@@ -10,7 +10,8 @@ func (a *applicationDependencies) routes() http.Handler {
 	router := httprouter.New()
 	router.NotFound = http.HandlerFunc(a.notFoundResponse)
 	router.MethodNotAllowed = http.HandlerFunc(a.methodNotAllowedResponse)
-	router.HandlerFunc(http.MethodGet, "/api/helloWorld", a.helloWorldHandler)
+	// router.HandlerFunc(http.MethodGet, "/jobs/status/:id", a.getJobStatusHandler)
+	router.HandlerFunc(http.MethodGet, "jobs/status/:id", a.getJobStatusPublicHandler)
 
-	return a.recoverPanic(router)
+	return a.recoverPanic(a.loggingHanler(router))
 }
