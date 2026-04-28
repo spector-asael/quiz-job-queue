@@ -1,1 +1,1 @@
-DROP INDEX IF EXISTS  idx_jobs_payload;
+DROP INDEX IF EXISTS idx_jobs_payload;
